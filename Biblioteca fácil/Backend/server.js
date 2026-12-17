@@ -10,6 +10,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Disponibiliza os arquivos do frontend
+app.use(express.static(path.join(__dirname, '../Frontend')));
+
+// Abre o menu principal da biblioteca
+app.get('/', (req, res) => {
+    res.redirect('/menu/menu.html');
+});
+
 // Servir imagens estáticas
 app.use('/imagens', express.static(path.join(__dirname, '../imagens')));
 
@@ -32,7 +40,7 @@ const funcionarioRoutes = require('./Routes/funcionarioRoutes');
 app.use('/funcionario', funcionarioRoutes);
 
 //Cargo
-const cargoRoutes = require('./routes/cargoRoutes');
+const cargoRoutes = require('./Routes/cargoRoutes');
 app.use('/cargo', cargoRoutes);
 
 
@@ -42,15 +50,15 @@ const pessoaRoutes = require('./Routes/pessoaRoutes');
 app.use('/pessoa', pessoaRoutes);
 
 //Autores
-const autorRoutes = require('./routes/autorRoutes');
+const autorRoutes = require('./Routes/autorRoutes');
 app.use('/autor', autorRoutes)
 
 //Editoras
-const editoraRoutes = require('./routes/editoraRoutes');
+const editoraRoutes = require('./Routes/editoraRoutes');
 app.use('/editora', editoraRoutes)
 
 //livros
-const livroRoutes = require('./routes/livroRoutes');
+const livroRoutes = require('./Routes/livroRoutes');
 app.use('/livro', livroRoutes)
 
 
