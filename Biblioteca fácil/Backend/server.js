@@ -94,5 +94,6 @@ app.listen(PORT, async () => {
         );
     }
 
+    console.log(`🌐 Acesse: http://localhost:${PORT}`);
     console.log('=================================\n');
 });
