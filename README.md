@@ -84,6 +84,11 @@ Navegador (HTML + CSS + JavaScript)
 
 ## 🚀 Como executar o projeto
 
+<details>
+<summary><b>Clique para visualizar as instruções de instalação e execução</b></summary>
+
+<br>
+
 ### 1. Pré-requisitos
 
 Antes de iniciar, certifique-se de ter instalado:
@@ -160,6 +165,8 @@ Caso utilize outro nome de banco de dados, usuário ou porta,
 ajuste os respectivos valores.
 
 > Por segurança, o arquivo `.env` não deve ser enviado ao GitHub.
+
+</details>
 
 ### 6. Iniciar o servidor
 
