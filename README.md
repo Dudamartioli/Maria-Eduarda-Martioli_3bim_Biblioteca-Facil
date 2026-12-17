@@ -166,8 +166,6 @@ ajuste os respectivos valores.
 
 > Por segurança, o arquivo `.env` não deve ser enviado ao GitHub.
 
-</details>
-
 ### 6. Iniciar o servidor
 
 No terminal, acesse a pasta do backend:
