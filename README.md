@@ -82,38 +82,112 @@ Navegador (HTML + CSS + JavaScript)
        Atualização da interface
 ```
 
-## 🚀 Como executar
+## 🚀 Como executar o projeto
 
-<details>
-<summary><strong>Mostrar instruções de execução</strong></summary>
-<br>
+### 1. Pré-requisitos
 
-**Pré-requisitos:** Node.js, npm e PostgreSQL instalados.
+Antes de iniciar, certifique-se de ter instalado:
 
-1. Clone o repositório:
+- Node.js
+- npm
+- PostgreSQL
+- pgAdmin 4
+- Git
 
-   ```bash
-   git clone https://github.com/Dudamartioli/Maria-Eduarda-Martioli_3bim_Biblioteca-Facil.git
-   ```
+### 2. Clonar o repositório
 
-2. Abra a pasta **Backend** do projeto (localize a pasta que contém `server.js` e `package.json`).
-3. Instale as dependências:
+```bash
+git clone https://github.com/Dudamartioli/Maria-Eduarda-Martioli_3bim_Biblioteca-Facil.git
+```
 
-   ```bash
-   npm install
-   ```
+Acesse a pasta do projeto:
 
-4. Crie um banco PostgreSQL e execute o script SQL do projeto, se disponibilizado no repositório.
-5. Configure o arquivo `.env` da pasta Backend com os dados de conexão exigidos pelo código. **Não publique senhas reais no GitHub.**
-6. Inicie o servidor:
+```bash
+cd Maria-Eduarda-Martioli_3bim_Biblioteca-Facil
+```
 
-   ```bash
-   node server.js
-   ```
+### 3. Instalar as dependências
 
-7. Na configuração utilizada durante o desenvolvimento, a API funcionava em `http://localhost:3001`. Abra o frontend conforme a organização de arquivos do repositório.
+Na raiz do repositório, execute:
 
-> Os nomes exatos das variáveis do `.env`, a localização do script SQL e o caminho da página inicial precisam ser confirmados na versão final do projeto.
+```bash
+npm install
+```
+
+### 4. Configurar o banco de dados
+
+1. Abra o pgAdmin 4.
+2. Crie um banco de dados chamado `biblioteca`.
+3. Selecione o banco criado e abra o Query Tool.
+4. Abra o arquivo SQL localizado em:
+
+   `Biblioteca fácil/BancoDeDados.sql`
+
+5. Execute o script para criar as tabelas, os relacionamentos
+   e os registros iniciais do sistema.
+
+> Atenção: o script recria as tabelas. Utilize um banco de
+> dados novo para evitar a perda de registros existentes.
+
+### 5. Configurar as variáveis de ambiente
+
+Crie um arquivo chamado `.env` dentro da pasta `Backend`,
+no seguinte caminho:
+
+```text
+Biblioteca fácil/
+└── Backend/
+    ├── .env
+    ├── database.js
+    └── server.js
+```
+
+Adicione o seguinte conteúdo ao arquivo:
+
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=biblioteca
+DB_USER=postgres
+DB_PASSWORD=sua_senha_do_postgresql
+PORT=3001
+```
+
+Substitua `sua_senha_do_postgresql` pela senha configurada
+em sua instalação do PostgreSQL.
+
+Caso utilize outro nome de banco de dados, usuário ou porta,
+ajuste os respectivos valores.
+
+> Por segurança, o arquivo `.env` não deve ser enviado ao GitHub.
+
+### 6. Iniciar o servidor
+
+No terminal, acesse a pasta do backend:
+
+```bash
+cd "Biblioteca fácil/Backend"
+```
+
+Execute:
+
+```bash
+node server.js
+```
+
+Se todas as configurações estiverem corretas, o terminal
+informará que o servidor foi iniciado e que a conexão
+com o banco de dados foi realizada com sucesso.
+
+### 7. Acessar o sistema
+
+Com o servidor em execução, abra o navegador e acesse:
+
+[http://localhost:3001](http://localhost:3001)
+
+Não é necessário utilizar a extensão Live Server.
+O próprio servidor Express disponibiliza a interface
+e as rotas da API.
 
 </details>
 
